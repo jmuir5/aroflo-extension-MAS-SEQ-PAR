@@ -1,8 +1,12 @@
 var earlyStarters = [
     "David Miles", "Dylan Miles", "Corey Roberts", "Ron Richards", "Luiz Santana", "Douglas Herbert", "Gee Cruz", "Matt Gillard", 
     "Sandy Adhikari", "Benji Le Her", "John Sleap", "Dimitar Milosevski", "Tony Maybanks", "Andrew Burton", "Alex Yazi", "William Watt",
+    "Aaron Pena"
 ]
 
+var MetroTechs = [
+    "Amin Dehbandi", "Tomas Berger", "Luke Zammit", "Greg Owen", "Liam Ekeberg", "Roman Salasek", "Elle Vachon",
+]
 
 //code for adding am/pm/any buttons
 window.addEventListener('load', async() => {
@@ -66,11 +70,21 @@ window.addEventListener('load', async() => {
             if(selectedTechs[i].getAttribute("deleted")==1)continue
             techlist.push(selectedTechs[i].children[1].children[0].innerText)
             selectedTechs[i].children[2].children[0].value=start
-            console.log("contains gee :"+earlyStarters.some(item=>techlist.includes(item)))//includes("Gee Cruz"))
-            console.log("time :"+time)
-            if(earlyStarters.some(item=>techlist.includes(item)) && time == "AM") selectedTechs[i].children[2].children[0].value="7:30am"
-            
             selectedTechs[i].children[3].children[0].value=end
+            
+            if(earlyStarters.some(item=>techlist.includes(item)) && time == "AM") selectedTechs[i].children[2].children[0].value="7:30am"
+            if(MetroTechs.some(item=>techlist.includes(item))){
+                if(time == "AM") {
+                    selectedTechs[i].children[2].children[0].value="8:00am"
+                    selectedTechs[i].children[3].children[0].value="12:00pm"
+                }
+                if(time == "PM"){
+                    selectedTechs[i].children[2].children[0].value="12:00pm"
+                    selectedTechs[i].children[3].children[0].value="4:00pm"
+                } 
+            }
+
+            
             
         }
         if(techlist.length>1){

@@ -26,8 +26,10 @@ window.addEventListener("load", async()=>{
         var Peter = ["Peter Traish", 4, 4, -1]
         var Binod = ["Binod Timilsina", 0,0,-1]
         var Carlos = ["Carlos Moreno", 5, 3, -1]
+        var Andrew = ["Andrew Burton", 5, 3, -1]
         if(day == "Monday"){
             Binod = ["Binod Timilsina", 0,0,-1]
+            Andrew = ["Andrew Burton", 0, 0, -1]
         }
         if(day == "Tuesday"){
            
@@ -48,13 +50,13 @@ window.addEventListener("load", async()=>{
             //mas - nsw
             Peter, ["Leo Oh", 4, 2, -1], ["Sandy Adhikari", 5, 3, -1], ["Eduardo Chiovato", 5, 3, -1], ["John Sleap", 4, 0, -1], ["Benji Le Her", 5, 3, -1],
             ["Otavio Palharini", 4, 4, -1], ["Gee Cruz", 5, 3, -1], ["Vini Moura", 4, 4, -1],["Nitesh Dhital", 0, 0, -1],["Arpan Bhandari", 4, 4, -1],Binod,
-            Carlos, ["Adrian Miszkurka", 3, 3, -1], ["Alex Yazi", 5, 3, -1],
+            Carlos, ["Adrian Miszkurka", 3, 3, -1], ["Alex Yazi", 4, 2, -1], ["Gustavo Vieira", 0, 0, -1],
             //premium - wa
-            ["Ozgur Aytemur", 0, 0, -1], ["Phill Poustie", 4, 4, -1], 
+            ["Ozgur Aytemur", 0, 0, -1], ["Phill Poustie", 4, 4, -1], ["Damian Heath", 4, 4, -1], 
             //seq - qld
-            ["Andrew Burton", 5, 3, -1],["William Watt",5, 3, -1],["Mark Mason",5, 3, -1],["Dimitar Milosevski", 6, 2, -1],["Dart Carvalho", 0, 0, -1], ["Matt Gillard", 0, 0, -1],
+            Andrew,["William Watt",5, 5, -1],["Mark Mason",5, 3, -1],["Dimitar Milosevski", 6, 2, -1],["Dart Carvalho", 0, 0, -1], ["Matt Gillard", 0, 0, -1],
             //alpha - nsw
-            ["David Miles", 5, 3, -1], ["Aaron Pena", 5, 3, -1],["Dylan Miles", 5, 3, -1], ["Tony Scalone", 4, 4, -1], ["Ron Richards", 5, 3, -1], ["Pavel Guba", 5, 3, -1], 
+            ["David Miles", 6, 2, -1], ["Aaron Pena", 5, 3, -1],["Dylan Miles", 5, 3, -1], ["Tony Scalone", 4, 4, -1], ["Ron Richards", 5, 3, -1], ["Pavel Guba", 5, 3, -1], 
             ["Luiz Santana", 5, 3, -1], ["Mark Reardon", 4, 4, -1], ["Sam Hornsey", 5, 3, -1], ["Douglas Herbert", 5, 3, -1], 
             ["Shane Van Der Hoek", 0, 0, -1], ["Darryl Diamond", 0, 0, -1],["James Campbell", 0, 0, -1], ["Corey Roberts", 0, 0, -1],
             //bunnies - nsw
@@ -62,39 +64,43 @@ window.addEventListener("load", async()=>{
             ["Daniel Nigro", 4, 4, -1],["Felipe Collor", 4, 4, -1],["Luan Viana", 4, 4, -1],["Santosh Paudel", 4, 4, -1],
             //Capital - ACT
             ["Tony Maybanks", 6, 2, -1],
+            //Metro - Vic
+            ["Amin Dehbandi", 7, 1, -1],["Greg Owen", 5, 3, -1],["Luke Zammit", 5, 3, -1],["Liam Ekeberg", 5, 3, -1],["Tomas Berger", 5, 3, -1],
+            
+            
             //office staff - NSW
             ["Adam Rogers", 0, 0, -1],["Chris Muir", 0, 0, -1],["Elke Paynter", 0, 0, -1],["Jane Bernaldo", 0, 0, -1],["Jessica Schauwecker", 0, 0, -1],
             ["Kim Choo", 0, 0, -1],["Mark Jamieson", 0, 0, -1],["Ryan Irlam", 0, 0, -1],["Veena Etcell", 0, 0, -1],
             //else
-            ["Allison Duncombe", 0, 0, -1],["Amin Dehbandi", 0, 0, -1],["Ashley Dyson", 0, 0, -1],["Elle Vachon", 0, 0, -1],["Elle Vachon", 0, 0, -1],
+            ["Allison Duncombe", 0, 0, -1],["Ashley Dyson", 0, 0, -1],["Elle Vachon", 0, 0, -1],["Elle Vachon", 0, 0, -1],
             ["Elle Vachon", 0, 0, -1],["Jacob Mines", 0, 0, -1],["Josh Clark", 0, 0, -1],["Kennith Gilbert", 0, 0, -1],["Tori Flanagan", 0, 0, -1],
             ["Kennith Gilbert", 0, 0, -1],
             ["Kenny Goh", 0, 0, -1],["Luan Viana", 0, 0, -1],["Luke Zammit", 0, 0, -1],["Michaela Salaskova", 0, 0, -1],["Nancy Robinson", 0, 0, -1],
-            ["Roman Salasek", 0, 0, -1],["Tomas	Berger", 0, 0, -1]
+            ["Roman Salasek", 0, 0, -1]
         ];
 
         var dayOffFilteredText = ["holidays", "day off", "holiday", "no jobs", "public holiday", "sick", "no work", "not working", "easter"]
         var dayOffRegex = new RegExp( dayOffFilteredText.join( "|" ), "i");
 
-        //var frame = [[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1],[0,0,0,0,0,0,-1,-1]]
+        //data store for each column: [am jobs, pm jobs, any jobs, top position, left position, parts received, am modifier, pm modifier]
         var frame = []
         for(let i = 0; i<dict.length;i++){
             frame.push([0,0,0,0,0,0,-1000,-1000])
         }
         jobs = document.getElementsByClassName("fc-event-inner fc-event-skin")
 
-        var ccol = 0
-        var index0 = -1
+        var current_col = 0
+        var column_index = -1
         var uniqueJobs = []
         var globalTotalJobs = jobs.length
         var blocks = 0
         searchLoop:
         for (let i = 0; i < jobs.length; i++) {
-            if(ccol!=jobs[i].getBoundingClientRect().x){
-                index0 +=1
-                ccol = jobs[i].getBoundingClientRect().x
-                frame[index0][3]=jobs[i].parentNode.offsetTop
-                frame[index0][4]=jobs[i].parentNode.offsetLeft
+            if(current_col!=jobs[i].getBoundingClientRect().x){
+                column_index +=1
+                current_col = jobs[i].getBoundingClientRect().x
+                frame[column_index][3]=jobs[i].parentNode.offsetTop
+                frame[column_index][4]=jobs[i].parentNode.offsetLeft
             }
             jobs[i].parentNode.style.top = jobs[i].parentNode.offsetTop + 75+"px"
             let title = jobs[i].title.split(",")
@@ -109,19 +115,21 @@ window.addEventListener("load", async()=>{
             }
             //uniqueJobs.push(jobNumber)
             if(jobs[i].innerText.includes("Parts Received")){
-                frame[index0][5]+=1
+                frame[column_index][5]+=1
                 
                 
             }
-            if(jobs[i].innerText.includes("8:30a")||jobs[i].innerText.includes("7:30a")){
-                frame[index0][0]+=1
+            if(jobs[i].innerText.substring(0,5).includes("8:30a")||jobs[i].innerText.substring(0,5).includes("7:30a")||jobs[i].innerText.substring(0,2).includes("8a")){
+                //console.log("found am job: "+jobs[i].innerText)
+                frame[column_index][0]+=1
                 if(jobs[i].childNodes[1].style.backgroundColor == "rgb(255, 153, 0)" ){
                     blocks+=1
                 }
                 
             }
-            else if(jobs[i].innerText.includes("12:30p")){
-                frame[index0][1]+=1
+            else if(jobs[i].innerText.substring(0,6).includes("12:30p")||jobs[i].innerText.substring(0,3).includes("12p")){
+                //console.log("found pm job: "+jobs[i].innerText)
+                frame[column_index][1]+=1
                 if(jobs[i].childNodes[1].style.backgroundColor == "rgb(255, 153, 0)" ){
                     blocks+=1
                 } 
@@ -138,24 +146,24 @@ window.addEventListener("load", async()=>{
                             if(amModifier!="?"){
                                 if(amModifier[0]=="-"){
                                     amModifier = parseInt(amModifier.substring(1))
-                                    frame[index0][6] = (amModifier*-1)
+                                    frame[column_index][6] = (amModifier*-1)
                                 }
-                                else frame[index0][6] = parseInt(amModifier)
+                                else frame[column_index][6] = parseInt(amModifier)
                             }
                             if(pmModifier!="?"){
                                 if(pmModifier[0]=="-"){
                                     pmModifier = parseInt(pmModifier.substring(1))
-                                    frame[index0][7] = (pmModifier*-1)
+                                    frame[column_index][7] = (pmModifier*-1)
                                 }
-                                else frame[index0][7] = parseInt(pmModifier)
+                                else frame[column_index][7] = parseInt(pmModifier)
                             }
                             
                             //frame[index0][6] = parseInt(jobs[i].childNodes[j].innerText.split("@@@:")[1].split("/")[0])
                             //frame[index0][7] = parseInt(jobs[i].childNodes[j].innerText.split("@@@:")[1].split("/")[1][0])
                         }
                         if(dayOffRegex.test(jobs[i].childNodes[j].innerText)){
-                            frame[index0][6] = 0
-                            frame[index0][7] = 0
+                            frame[column_index][6] = 0
+                            frame[column_index][7] = 0
                         }
                         /*if(jobs[i].childNodes[j].innerText.includes("Holidays:")){
                             frame[index0][6] = 0
@@ -171,7 +179,7 @@ window.addEventListener("load", async()=>{
                     
                 }
                 
-                frame[index0][2]+=1
+                frame[column_index][2]+=1
                 
                 
             }
@@ -227,20 +235,6 @@ window.addEventListener("load", async()=>{
             offset+=1
         }
 
-        //adaptive view code
-
-        const viewName = document.getElementById("btnShowCalendarViewsLabel").innerText
-        if(viewName=="Adaptive view"){
-            const branch = document.getElementById("imsBUNavigationBtn").innerText
-
-
-        }
-        
-        //console.log("test marker")
-        //console.log(techlist)
-        //console.log(frame)
-        //console.log(dict)
-        
         
         var bigBox = jobs[0].parentNode.parentNode
         //var totalJobs = 0

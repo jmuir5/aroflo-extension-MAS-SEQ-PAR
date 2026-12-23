@@ -805,3 +805,27 @@ moved gee i guess?
 
 1.1052
 - fixed importer better again
+
+1.1053
+- removed a few postcodes from williams area
+- updated dave to 6/2
+- updated benji's area
+
+1.1054
+- added damian to calendar
+- added appliance check for williams excluded appliances. 
+
+1.1055
+- updated support for metro am/pm windows, techs etc
+
+1.1056
+- updated will in qld to 5/5
+
+1.1057
+- updated alex to 4/2 jobs
+
+1.1058
+- fixed bug in calendar morning/afternoon counter that could missattribute bookings to morning or afternoon is specific conditions were met
+
+1.1059
+added gustavo to calendar

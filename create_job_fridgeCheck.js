@@ -13,7 +13,8 @@ window.addEventListener("load", async()=>{
     var marksFilteredAppliances = ["cooktop","oven"]
     var adrianFilteredAppliances = ["cooktop","oven", "rangehood", "asko"]
     var pavFilteredAppliances = ["microwave", "micro"]
-    var andrewFilteredAppliances = ["fridges", "fridge", "freezer", "cooktop", "gas"]
+    var andrewFilteredAppliances = ["fridges", "fridge", "freezer", "cooktop", "oven", "gas"]
+    var williamFilteredAppliances = ["fridges", "fridge", "freezer", "cooktop", "gas"]
     var mattFilteredAppliances = ["steam oven", "steam",  "cooktop", "gas", "fridges", "fridge", "freezer"]
     var WAFilteredBrands = ["samsung"]
     var globalFilteredBrands = ["sirius","sirrius", "sirus", "kogan"]
@@ -32,6 +33,7 @@ window.addEventListener("load", async()=>{
     var maxRegex = new RegExp( allFilteredAppliances.join( "|" ), "i");
     var philRegex = new RegExp( philFilteredAppliances.join( "|" ), "i");
     var andrewRegex = new RegExp( andrewFilteredAppliances.join( "|" ), "i");
+    var williamRegex = new RegExp( williamFilteredAppliances.join( "|" ), "i");
     var mattRegex = new RegExp( mattFilteredAppliances.join( "|" ), "i");
     var waRegex = new RegExp( WAFilteredBrands.join( "|" ), "i");
     var globalRegex = new RegExp( globalFilteredBrands.join( "|" ), "i");
@@ -368,6 +370,45 @@ window.addEventListener("load", async()=>{
                         }
                         else{                    
                             if (confirm(tech.childNodes[1].innerText + " is unable to repair fridges or GAS appliances. \nAre you sure you want to make this booking?")) {
+                                dismissed=true
+                                continue
+                            } else {
+                                tech.childNodes[9].children[0].click()
+                                console.log("alt path")
+                                continue                        
+                            }
+                        }
+                    }
+                }
+            }
+            if(williamRegex.test(assetName.value)){
+                console.log("william filtered appliance detected")
+                for(let index = 0; index< scheduledTechs.length; index++){
+                    var tech = scheduledTechs[index]
+                    console.log(tech)
+                    var deleted = tech.getAttribute("deleted");
+                    console.log(deleted)
+                    if(
+                        !deleted==1 && (
+                            tech.childNodes[1].innerText.includes("Andrew")
+                        )
+                    ){
+                        console.log("bad tech detected")
+                        if(window.location == "https://office.aroflo.com/ims/Site/Calendar/index.cfm?viewfullcalendar=1&tid=IMS.CAL"){
+                            if (confirm(tech.childNodes[1].innerText + " is unable to repair fridges or GAS appliances, and only repairs miele microwaves under warranty. \nAre you sure you want to make this booking?")) {
+                                dismissed=true
+                                continue
+                            } else {
+                                console.log("calendar: confirm answer: no")
+                                alert("This booking will now be closed.")
+                                document.getElementsByClassName("ui-dialog-titlebar-close ui-corner-all")[1].click()
+                                assetName = null
+                                continue mainLoop
+                            }  
+                            
+                        }
+                        else{                    
+                            if (confirm(tech.childNodes[1].innerText + " is unable to repair fridges or GAS appliances, and only repairs miele microwaves under warranty. \nAre you sure you want to make this booking?")) {
                                 dismissed=true
                                 continue
                             } else {
